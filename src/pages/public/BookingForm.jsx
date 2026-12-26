@@ -21,7 +21,7 @@ const BookingForm = () => {
   const seoData = {
     title: "Book Cleaning Services | Sylvie Cleaning Services Nairobi",
     description: "Schedule professional cleaning services in Nairobi. Book residential, commercial, deep cleaning, and specialized cleaning services with Sylvie Cleaning Services.",
-    canonicalUrl: "https://www.sylviecleaningservices.com/booking",
+    canonicalUrl: "https://www.sylviecleaningservices.com/book",
     siteName: "Sylvie Cleaning Services",
     twitterHandle: "@sylviecleaning",
     socialImage: "https://www.sylviecleaningservices.com/booking-social.jpg",
