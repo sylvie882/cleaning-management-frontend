@@ -46,15 +46,11 @@ import HeadBookings from "./pages/HeadOfCleaning/Bookings";
 import CleanerList from "./pages/HeadOfCleaning/CleanerList";
 import AssignmentPage from "./pages/HeadOfCleaning/AssignmentPage";
 
-import AccountantDashboard from "./pages/Accountant/Dashboard";
-import PaymentsList from "./pages/Accountant/PaymentsList";
-import FinancialReports from "./pages/Accountant/FinancialReports";
 
 import ManagerDashboard from "./pages/Manager/Dashboard";
 import ManagerAnalytics from "./pages/Manager/Analytics";
 import ManagerBookings from "./pages/Manager/Bookings";
 import ManagerStaff from "./pages/Manager/Staff";
-import ManagerFinances from "./pages/Manager/Finances";
 
 import AdminDashboard from "./pages/Admin/Dashboard";
 import UserManagement from "./pages/Admin/UserManagement";
@@ -258,17 +254,6 @@ function AppContent() {
                 />
                 <Route path="task/:id" element={<TaskDetails />} />
               </Route>
-
-              {/* Accountant Routes */}
-              <Route
-                path="/dashboard/accountant"
-                element={<PrivateRoute role="accountant" />}
-              >
-                <Route index element={<AccountantDashboard />} />
-                <Route path="payments" element={<PaymentsList />} />
-                <Route path="reports" element={<FinancialReports />} />
-              </Route>
-
               {/* Manager Routes */}
               <Route
                 path="/dashboard/manager"
@@ -278,7 +263,6 @@ function AppContent() {
                 <Route path="reports" element={<ManagerAnalytics />} />
                 <Route path="bookings" element={<ManagerBookings />} />
                 <Route path="staff" element={<ManagerStaff />} />
-                <Route path="finances" element={<ManagerFinances />} />
               </Route>
 
               {/* Admin Routes */}
