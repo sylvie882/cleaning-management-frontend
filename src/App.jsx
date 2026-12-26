@@ -20,7 +20,6 @@ import ContactPage from "./pages/public/ContactPage";
 import BookingForm from "./pages/public/BookingForm.jsx";
 import BookingSuccess from "./pages/public/BookingSuccess";
 import RatingPage from "./pages/public/RatingPage";
-import PaymentPage from "./pages/public/PaymentPage";
 import BudgetApprovalPage from "./pages/public/BudgetApprovalPage";
 import ResidentialCleaning from "./pages/public/ResidentialCleaning";
 import CommercialCleaning from "./pages/public/CommercialCleaning";
@@ -201,14 +200,7 @@ function AppContent() {
               <Route path="/migori" element={<MigoriPage />} />
               <Route path="/kisii" element={<KisiiPage />} />
               <Route path="/nyamira" element={<NyamiraPage />} />
-              <Route path="/nairobi" element={<NairobiPage />} />
-
-
-              <Route
-                path="/payment/:bookingId/:token"
-                element={<PaymentPage />}
-              />
-              <Route
+              <Route path="/nairobi" element={<NairobiPage />} /><Route
                 path="/approve-budget/:bookingId/:token"
                 element={<BudgetApprovalPage />}
               />
