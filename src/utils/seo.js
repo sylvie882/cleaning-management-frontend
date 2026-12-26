@@ -291,7 +291,7 @@ export const HOME_PAGE_FAQS = [
   {
     question: "Are your cleaners in Nairobi vetted and insured?",
     answer:
-      "Yes. All Sylvie Cleaning Services cleaners are background-checked, professionally trained, uniformed, and fully insured. We conduct regular quality assessments to maintain the highest standards of service.",
+      "Please contact our team for current information about cleaner screening, training, uniforms and insurance coverage.",
   },
   {
     question: "Do you offer eco-friendly cleaning services in Nairobi?",
@@ -301,7 +301,7 @@ export const HOME_PAGE_FAQS = [
   {
     question: "Do you serve counties outside Nairobi?",
     answer:
-      "Yes. While our main hub is in Nairobi, we provide cleaning services across all 47 counties in Kenya including Mombasa, Kisumu, Nakuru, Eldoret, Kiambu, Machakos, Kajiado, and more. Contact us for out-of-Nairobi availability.",
+      "Our primary service area is Nairobi. Contact our team to confirm availability for locations outside Nairobi.",
   },
   {
     question: "What is the best cleaning company in Nairobi?",
