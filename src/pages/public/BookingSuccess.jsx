@@ -37,7 +37,7 @@ const BookingSuccess = () => {
               </svg>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
-              Booking Successful!
+              Booking Request Received
             </h1>
             <p className="text-green-100 text-lg max-w-md mx-auto leading-relaxed">
               Thank you for choosing our cleaning services. Your booking request
@@ -224,7 +224,7 @@ const BookingSuccess = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="tel:+1234567890"
+                href="tel:+254726933261"
                 className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors duration-200"
               >
                 <svg
@@ -237,7 +237,7 @@ const BookingSuccess = () => {
                 Call Us
               </a>
               <a
-                href="mailto:support@cleaningservice.com"
+                href="mailto:hello@sylviecleaning.com"
                 className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-green-600 bg-green-50 rounded-lg hover:bg-green-100 transition-colors duration-200"
               >
                 <svg
