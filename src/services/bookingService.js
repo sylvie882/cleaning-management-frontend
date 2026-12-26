@@ -89,6 +89,12 @@ const getAllBookings = async () => {
   return response.data;
 };
 
+// Get the latest bookings for manager dashboard widgets.
+const getRecentBookings = async (limit = 5) => {
+  const bookings = await getAllBookings();
+  return Array.isArray(bookings) ? bookings.slice(0, limit) : [];
+};
+
 // Get pending bookings (for head of cleaning)
 const getPendingBookings = async () => {
   const token = JSON.parse(localStorage.getItem("user")).token;
@@ -167,6 +173,7 @@ const bookingService = {
   submitRating,
   approveBudget,
   getAllBookings,
+  getRecentBookings,
   getPendingBookings,
   getCleanerBookings,
   updateBookingStatus,
