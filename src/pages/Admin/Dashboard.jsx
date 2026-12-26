@@ -210,9 +210,7 @@ const Dashboard = () => {
     const completionRate =
       stats?.totalBookings > 0
         ? Math.round(
-            ((stats.totalBookings - stats.pendingBookings) /
-              stats.totalBookings) *
-              100
+            (stats.completedBookings / stats.totalBookings) * 100
           )
         : 0;
 
