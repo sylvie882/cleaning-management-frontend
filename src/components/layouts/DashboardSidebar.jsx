@@ -87,24 +87,7 @@ const DashboardSidebar = ({ onClose, isMobile }) => {
             label: "History",
           },
         ];
-      case "accountant":
-        return [
-          {
-            path: "/dashboard/accountant",
-            icon: "fa-tachometer-alt",
-            label: "Dashboard",
-          },
-          {
-            path: "/dashboard/accountant/payments",
-            icon: "fa-money-bill-wave",
-            label: "Payments",
-          },
-          {
-            path: "/dashboard/accountant/reports",
-            icon: "fa-chart-bar",
-            label: "Reports",
-          },
-        ];
+
       case "manager":
         return [
           {
@@ -126,11 +109,6 @@ const DashboardSidebar = ({ onClose, isMobile }) => {
             path: "/dashboard/manager/staff",
             icon: "fa-users",
             label: "Staff",
-          },
-          {
-            path: "/dashboard/manager/finances",
-            icon: "fa-dollar-sign",
-            label: "Finances",
           },
         ];
       default:
