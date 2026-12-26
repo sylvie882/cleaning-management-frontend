@@ -276,7 +276,7 @@ export const HOME_PAGE_FAQS = [
   {
     question: "What areas in Nairobi do you serve?",
     answer:
-      "We serve all areas across Nairobi including Karen, Westlands, Runda, Kilimani, Lavington, Kileleshwa, Parklands, Muthaiga, Upperhill, Hurlingham, Langata, South C, Syokimau, Embakasi, Kasarani, and 500+ more neighborhoods and estates.",
+      "We provide cleaning services in Nairobi. Contact our team with your estate or neighbourhood to confirm availability.",
   },
   {
     question: "How much does house cleaning cost in Nairobi?",
@@ -306,6 +306,6 @@ export const HOME_PAGE_FAQS = [
   {
     question: "What is the best cleaning company in Nairobi?",
     answer:
-      "Sylvie Cleaning Services is widely regarded as one of Nairobi's best cleaning companies, with a 4.9-star rating from over 300 verified reviews, 5,000+ satisfied clients, and 10 years of experience serving homes and businesses across Kenya.",
+      "Sylvie Cleaning Services provides residential, commercial and specialist cleaning services in Nairobi. Contact our team for current availability, service details and a quotation.",
   },
 ];
