@@ -65,8 +65,6 @@ const projects = [
 ];
 
 // ── SEO Structured Data ──────────────────────────────────────────
-const allAreas = Object.values(marketingAreas).flat();
-
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -77,7 +75,7 @@ const localBusinessSchema = {
   telephone: BUSINESS_INFO.phone,
   email: BUSINESS_INFO.email,
   priceRange: "$$",
-  description: "Professional cleaning services: house cleaning, office cleaning, carpet cleaning, sofa cleaning, deep cleaning across all Nairobi areas. Certified, insured, 5000+ happy clients.",
+  description: "Residential, commercial and specialist cleaning services in Nairobi, Kenya. Contact us to confirm service availability and request a quotation.",
   address: { "@type": "PostalAddress", streetAddress: "Dale House, Rhapta Road, Fox Close", addressLocality: "Nairobi", addressRegion: "Nairobi", postalCode: "00100", addressCountry: "KE" },
   geo: { "@type": "GeoCoordinates", latitude: "-1.2921", longitude: "36.8219" },
   openingHoursSpecification: [
@@ -85,7 +83,7 @@ const localBusinessSchema = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "09:00", closes: "15:00" }
   ],
   sameAs: BUSINESS_INFO.sameAs,
-  areaServed: allAreas.slice(0, 50).map(area => ({ "@type": "City", name: area })),
+  areaServed: [{ "@type": "City", name: "Nairobi" }, { "@type": "AdministrativeArea", name: "Nairobi County" }],
   hasOfferCatalog: {
     "@type": "OfferCatalog", name: "Cleaning Services",
     itemListElement: ["House Cleaning","Office Cleaning","Deep Cleaning","Carpet Cleaning","Sofa Cleaning","Post Construction Cleaning","Move-In/Move-Out Cleaning"].map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } }))
@@ -95,10 +93,10 @@ const localBusinessSchema = {
 const faqSchema = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "What areas in Nairobi do you serve?", acceptedAnswer: { "@type": "Answer", text: "We serve all areas across Nairobi including Karen, Westlands, Runda, Kilimani, Lavington, Kileleshwa, Parklands, Muthaiga, and 500+ more neighborhoods." } },
+    { "@type": "Question", name: "What areas in Nairobi do you serve?", acceptedAnswer: { "@type": "Answer", text: "We provide cleaning services in Nairobi. Contact our team with your estate or neighbourhood to confirm availability." } },
     { "@type": "Question", name: "How do I book a cleaning service?", acceptedAnswer: { "@type": "Answer", text: "You can book online at our website, call us at +254726933261, or message us on WhatsApp. We offer flexible scheduling 7 days a week." } },
-    { "@type": "Question", name: "Are your cleaners vetted and insured?", acceptedAnswer: { "@type": "Answer", text: "Yes, all our cleaners are background-checked, professionally trained, and fully insured for your peace of mind." } },
-    { "@type": "Question", name: "Do you offer eco-friendly cleaning?", acceptedAnswer: { "@type": "Answer", text: "Yes, we use environmentally safe, non-toxic cleaning products that are safe for your family, pets, and the environment." } },
+    { "@type": "Question", name: "Are your cleaners vetted and insured?", acceptedAnswer: { "@type": "Answer", text: "Please contact our team for current information about cleaner screening, training and insurance coverage." } },
+    { "@type": "Question", name: "Do you offer eco-friendly cleaning?", acceptedAnswer: { "@type": "Answer", text: "Please contact our team to confirm the products and cleaning methods available for your property." } },
   ]
 };
 
