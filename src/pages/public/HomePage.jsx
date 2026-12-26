@@ -28,18 +28,6 @@ const colors = {
   text: "#1A1A2E",
 };
 
-// ─── All Nairobi marketing areas (SEO-only, hidden from view) ───
-const marketingAreas = {
-  "Karen & Langata Region": ["Karen Road","Karen C Road","Karen Greens Estate","Karen Ridge Estate","Karen Brooks Estate","Langata Road","Langata Forest View Estate","Amani Ridge Karen","Nandi Road Karen","Bogani Karen","Sandalwood Estate Karen","Ololua Ridge","Marula Lane","Acacia Drive","Windy Ridge","Pepo Lane","Rhino Park Road","Elgeyo Marakwet Road","Safaripark Avenue","USIU Road","Kenyatta Road","Mokoyeti South Road","Mokoyeti West Road","Silanga Road","Giraffe Center","Bogani Rd","Park Place","Simba Hill","Saifee Park","Kipevu"],
-  "Westlands & Parklands": ["Westlands","Parklands Road","Parklands","1st Parklands","2nd Parklands","3rd Parklands","4th Parklands","5th Parklands","6th Parklands","Loresho Lane","Loresho Ridge","Kyuna Road","Kyuna Crescent","Spring Valley","Muthangari Road","Lower Kabete Road","Upper Kabete Road","Dennis Pritt Road","Wood Avenue","General Mathenge Road","Eldama Ravine Road","Ojijo Road","Wambugu Road","Mwanzi Road","Runda Estate","Runda Road","Runda Grove","Runda Mumwe","Runda Riviera","Ridgeways","Ridgeways Drive","Rosslyn Green Close","Rosslyn Green Crescent","Thigiri Ridge","Thigiri Lane","Thigiri Valley"],
-  "Kilimani & Kileleshwa": ["Kilimani Estate","Kileleshwa","Argwings Kodhek Road","Lenana Road","Ring Road Kilimani","Woodley Estate","Jamhuri Estate","Muthithi Road","Mpaka Road","Mogotio Road","Gitanga Road","Ngong Road","Valley Arcade","Braeside Gardens","Chania Avenue","Kirichwa Road"],
-  "Lavington & Surrounding": ["Lavington","James Gichuru Road","Muthithi Gardens","Mugumo Crescent","Mbaazi Avenue","Msanduku Lane","Othaya Road","Kolloh Road","Cotton Road","Kayawe Road","Galana Road"],
-  "Ngong & Surrounding Areas": ["Ngong Road","Ngong Forest View","Ngong View Road","Forest Line Road","Kiserian","Isinya","Tuala","Kisaju","Magadi Road","Amboseli Road","Olepolos","Maasai Road","Mbagathi Way","Olepolos","Narok","Naivasha","Nakuru County"],
-  "Eastlands & Embakasi": ["Eastleigh Estate","California Estate","South C","South End Estate","Uhuru Gardens Estate","Highview Estate","Popo Road","Jogoo Road","Buruburu Phase 5","Kayole Road","Nasra Estate","Spine Road","Airport North Road","Syokimau","EPZ Road","Athi River","Mombasa Road","Katani Road"],
-  "Kiambu & Thika Road Corridor": ["Kiambu Road","Thika Road","Ruaka","Ruiru","Juja","Garden Estate","Thome Estate","Ridgeways","Mangu Road","Kamiti Road","Kahawa West","Kahawa Sukari","Muthiga","Kinoo","Uthiru","Kikuyu Road","Dagoretti Road"],
-  "Upperhill & City Center": ["Upper Hill","Museum Hill","University Way","Haile Selassie","Mamlaka Road","Nyerere Road","Parliament Road","Koinange Street","Moi Avenue","Kenyatta Avenue","Tom Mboya Street"],
-};
-
 const carouselData = [
   { image: cleaner1, title: "Professional Cleaning Services Across Nairobi", subtitle: "Serving Karen, Westlands, Runda, Kilimani & All Nairobi Areas", description: "Expert cleaning for homes and offices across all Nairobi neighborhoods. Carpet cleaning, sofa cleaning, deep cleaning at affordable prices.", serviceType: "Nairobi-Wide Cleaning" },
   { image: cleaner2, title: "House Cleaning Services | All Nairobi Estates Covered", subtitle: "Professional Residential Cleaning Across Nairobi", description: "Expert house cleaning for all estates in Karen, Lavington, Kileleshwa, Westlands, and surrounding areas. Deep cleaning, regular maintenance, move-in/out cleaning.", serviceType: "Estate Cleaning" },
@@ -725,16 +713,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* ── SEO-ONLY AREAS SECTION (hidden visually but indexable) ── */}
-      <div aria-hidden="true" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap" }}>
-        <h2>Cleaning Services Available In All Nairobi Areas</h2>
-        {Object.entries(marketingAreas).map(([region, areas]) => (
-          <div key={region}>
-            <h3>{region}</h3>
-            <p>Professional cleaning services available in: {areas.join(", ")}</p>
-          </div>
-        ))}
-      </div>
 
       {/* Scroll to Top */}
       <button
