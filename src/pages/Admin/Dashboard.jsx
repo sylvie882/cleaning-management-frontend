@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import {
   Users,
   Calendar,
-  DollarSign,
   TrendingUp,
   UserCheck,
   ClipboardList,
@@ -14,7 +13,6 @@ import {
   Activity,
   Award,
   ShoppingBag,
-  CreditCard,
   Eye,
   UserPlus,
   CalendarCheck,
@@ -29,7 +27,6 @@ const Dashboard = () => {
     totalClients: 0,
     totalCleaners: 0,
     totalBookings: 0,
-    totalRevenue: 0,
     pendingBookings: 0,
     completedToday: 0,
     activeCleaners: 0,
@@ -40,7 +37,6 @@ const Dashboard = () => {
   const [bookingTrends, setBookingTrends] = useState({
     bookingTrends: [],
     completionTrends: [],
-    revenueTrends: [],
   });
   const [serviceDistribution, setServiceDistribution] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -201,8 +197,6 @@ const Dashboard = () => {
         return <Calendar className="h-4 w-4 text-blue-500" />;
       case "completion":
         return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case "payment":
-        return <CreditCard className="h-4 w-4 text-purple-500" />;
       case "assignment":
         return <UserCheck className="h-4 w-4 text-orange-500" />;
       default:
@@ -222,24 +216,7 @@ const Dashboard = () => {
           )
         : 0;
 
-    // Revenue target (assuming a monthly target of $50,000)
-    const monthlyTarget = 50000;
-    const revenueTarget = Math.min(
-      Math.round((stats?.totalRevenue / monthlyTarget) * 100),
-      100
-    );
-
-    // Client satisfaction (mock for now since we don't have direct data)
-    // In a real implementation, you could calculate this from booking ratings
-    const satisfactionScore = 4.8;
-    const satisfactionPercent = (satisfactionScore / 5) * 100;
-
-    return {
-      completionRate,
-      satisfactionScore,
-      satisfactionPercent,
-      revenueTarget,
-    };
+    return { completionRate };
   };
 
   const performance = calculatePerformanceMetrics();
@@ -309,9 +286,9 @@ const Dashboard = () => {
           color="purple"
         />
         <StatCard
-          icon={DollarSign}
-          title="Total Revenue"
-          value={`Ksh.${(stats?.totalRevenue || 0).toLocaleString()}`}
+          icon={CalendarCheck}
+          title="Completed Today"
+          value={stats?.completedToday || 0}
           color="yellow"
         />
       </div>
@@ -555,29 +532,11 @@ const Dashboard = () => {
             </div>
 
             <div className="flex justify-between items-center">
-              <span className="text-sm text-gray-600">Client Satisfaction</span>
-              <span className="text-sm font-medium text-blue-600">
-                {performance?.satisfactionScore}/5
-              </span>
+              <span className="text-sm text-gray-600">Booking completion progress</span>
+              <span className="text-sm font-medium text-blue-600">{performance?.completionRate || 0}%</span>
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className="bg-blue-500 h-2 rounded-full"
-                style={{ width: `${performance?.satisfactionPercent}%` }}
-              ></div>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-gray-600">Revenue Target</span>
-              <span className="text-sm font-medium text-purple-600">
-                {performance?.revenueTarget}%
-              </span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className="bg-purple-500 h-2 rounded-full"
-                style={{ width: `${performance?.revenueTarget}%` }}
-              ></div>
+              <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${performance?.completionRate || 0}%` }}></div>
             </div>
           </div>
         </div>
