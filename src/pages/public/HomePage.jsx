@@ -31,7 +31,7 @@ const colors = {
 const carouselData = [
   { image: cleaner1, title: "Professional Cleaning Services Across Nairobi", subtitle: "Serving Karen, Westlands, Runda, Kilimani & All Nairobi Areas", description: "Expert cleaning for homes and offices across all Nairobi neighborhoods. Carpet cleaning, sofa cleaning, deep cleaning at affordable prices.", serviceType: "Nairobi-Wide Cleaning" },
   { image: cleaner2, title: "House Cleaning Services | All Nairobi Estates Covered", subtitle: "Professional Residential Cleaning Across Nairobi", description: "Expert house cleaning for all estates in Karen, Lavington, Kileleshwa, Westlands, and surrounding areas. Deep cleaning, regular maintenance, move-in/out cleaning.", serviceType: "Estate Cleaning" },
-  { image: cleaner3, title: "Office & Commercial Cleaning | Nairobi Business Districts", subtitle: "Trusted by 500+ Businesses Across Nairobi", description: "Commercial cleaning for offices and corporate spaces in Westlands, Upperhill, CBD, and beyond. Post-construction cleaning, carpet cleaning, and more.", serviceType: "Commercial Cleaning" },
+  { image: cleaner3, title: "Office & Commercial Cleaning | Nairobi Business Districts", subtitle: "Cleaning Solutions for Nairobi Businesses", description: "Commercial cleaning for offices and corporate spaces in Westlands, Upperhill, CBD, and beyond. Post-construction cleaning, carpet cleaning, and more.", serviceType: "Commercial Cleaning" },
 ];
 
 const staticServices = [
@@ -42,7 +42,7 @@ const staticServices = [
 ];
 
 const chooseBenefits = [
-  { title: "Nairobi-Wide Coverage", description: "We serve all areas: Karen, Westlands, Runda, Kilimani, Lavington, and 500+ more neighborhoods.", icon: "fas fa-map-marker-alt", stat: "500+ Areas Served" },
+  { title: "Nairobi-Wide Coverage", description: "We serve selected Nairobi neighbourhoods. Contact us to confirm availability in your area.", icon: "fas fa-map-marker-alt", stat: "Nairobi Service Coverage" },
   { title: "Custom Cleaning Plans", description: "Personalized plans tailored to your specific needs and your location's requirements.", icon: "fas fa-sliders-h", stat: "100% Custom" },
   { title: "Satisfaction Guarantee", description: "Not satisfied? We'll re-clean at no cost. Your happiness is our commitment.", icon: "fas fa-medal", stat: "100% Guarantee" },
   { title: "Local Area Experts", description: "Our teams know every Nairobi neighborhood and understand local cleaning requirements.", icon: "fas fa-users", stat: "Local Knowledge" },
@@ -228,7 +228,7 @@ const HomePage = () => {
         <title>Cleaning Services Nairobi | #1 Professional Cleaners | Sylvie Cleaning Services</title>
 
         {/* ── Meta description: 155 chars, includes price signal + CTA + stars ── */}
-        <meta name="description" content="Nairobi's top-rated cleaning company ★4.9 (300+ reviews). House cleaning, office cleaning, carpet & sofa cleaning, deep cleaning across Karen, Westlands, Kilimani & all areas. Call 0726 933 261." />
+        <meta name="description" content="Professional house, office, deep, carpet and sofa cleaning services in Nairobi. Contact Sylvie Cleaning Services for availability and a quotation." />
 
         {/* ── Keywords: primary + long-tail + local area + service combos ── */}
         <meta name="keywords" content="cleaning services Nairobi, house cleaning Nairobi, professional cleaners Nairobi, office cleaning Nairobi Kenya, deep cleaning Nairobi, carpet cleaning Nairobi, sofa cleaning Nairobi, post construction cleaning Nairobi, cleaning company Kenya, best cleaning services Nairobi, cleaners near me Nairobi, move in cleaning Nairobi, move out cleaning Nairobi, cleaning services Karen, cleaning services Westlands, cleaning services Kilimani, cleaning services Lavington, cleaning services Runda, cleaning services Kileleshwa, Sylvie Cleaning Services Kenya" />
@@ -250,7 +250,7 @@ const HomePage = () => {
         <meta property="og:site_name" content="Sylvie Cleaning Services" />
         <meta property="og:url" content={BUSINESS_INFO.url} />
         <meta property="og:title" content="Cleaning Services Nairobi | #1 Professional Cleaners | Sylvie Cleaning Services" />
-        <meta property="og:description" content="Nairobi's top-rated cleaning company ★4.9. House cleaning, office cleaning, carpet & sofa cleaning, deep cleaning across Karen, Westlands, Kilimani & all areas. Book online!" />
+        <meta property="og:description" content="Professional house, office, deep, carpet and sofa cleaning services in Nairobi. Contact us for availability and a quotation." />
         <meta property="og:image" content="https://www.sylviecleaningservices.com/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -261,8 +261,8 @@ const HomePage = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@sylviecleaning" />
         <meta name="twitter:creator" content="@sylviecleaning" />
-        <meta name="twitter:title" content="Cleaning Services Nairobi | Sylvie Cleaning Services ★4.9" />
-        <meta name="twitter:description" content="Nairobi's #1 cleaning company. House, office, carpet & deep cleaning across all Nairobi areas. Trusted by 5,000+ clients. Book now!" />
+        <meta name="twitter:title" content="Cleaning Services Nairobi | Sylvie Cleaning Services" />
+        <meta name="twitter:description" content="Professional house, office, carpet and deep cleaning services in Nairobi. Request a quotation from Sylvie Cleaning Services." />
         <meta name="twitter:image" content="https://www.sylviecleaningservices.com/og-image.jpg" />
 
         {/* ── Structured Data: LocalBusiness + WebSite + FAQ + Breadcrumb ── */}
@@ -705,7 +705,7 @@ const HomePage = () => {
             </div>
             <p className="text-red-100 text-sm mt-8 flex items-center justify-center gap-2">
               <MapPin size={14} aria-hidden="true" />
-              Serving Karen, Westlands, Runda, Kilimani, Lavington and 500+ Nairobi locations
+              Serving customers across Nairobi. Contact us to confirm availability in your neighbourhood.
             </p>
           </div>
         </div>
