@@ -16,8 +16,6 @@ export const BUSINESS_INFO = {
   priceRange: "KES 1,500 – 50,000",
   priceRangeSchema: "$$",
   founded: "2015",
-  employeeCount: "50+",
-  clientCount: "5000+",
   address: {
     street: "Dale House, Rhapta Road, Fox Close",
     city: "Nairobi",
@@ -141,7 +139,7 @@ export const buildLocalBusinessSchema = (overrides = {}) => ({
   currenciesAccepted: "KES",
   paymentAccepted: "Cash, M-Pesa, Bank Transfer",
   description:
-    "Sylvie Cleaning Services is Nairobi's top-rated professional cleaning company with 5,000+ satisfied clients. We offer house cleaning, office cleaning, carpet cleaning, sofa cleaning, deep cleaning, and post-construction cleaning across all Nairobi areas and 47 counties in Kenya. Certified, insured, and trusted since 2015.",
+    "Sylvie Cleaning Services provides residential, commercial, deep, carpet, sofa and specialist cleaning services in Nairobi, Kenya. Contact the team to confirm availability and request a quotation.",
   address: {
     "@type": "PostalAddress",
     streetAddress: BUSINESS_INFO.address.street,
@@ -175,46 +173,9 @@ export const buildLocalBusinessSchema = (overrides = {}) => ({
     "@type": "QuantitativeValue",
     value: 50,
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "312",
-    bestRating: "5",
-    worstRating: "1",
-  },
-  review: [
-    {
-      "@type": "Review",
-      author: { "@type": "Person", name: "Mercy Wangari" },
-      datePublished: "2025-03-10",
-      name: "Best cleaning company in Nairobi",
-      reviewBody:
-        "Sylvie Cleaning Services did a spectacular deep clean of our Karen home. The team arrived on time, were very professional and left every room spotless. Highly recommend for anyone looking for reliable cleaners in Nairobi!",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    },
-    {
-      "@type": "Review",
-      author: { "@type": "Person", name: "James Odhiambo" },
-      datePublished: "2025-05-02",
-      name: "Excellent post-construction cleaning in Westlands",
-      reviewBody:
-        "After our office renovation in Westlands, Sylvie's team handled the post-construction cleaning perfectly. Dust-free, polished, and ready to use within a day. Will definitely book again.",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    },
-    {
-      "@type": "Review",
-      author: { "@type": "Person", name: "Grace Achieng" },
-      datePublished: "2025-06-15",
-      name: "Outstanding carpet and sofa cleaning",
-      reviewBody:
-        "My sofas and carpets look brand new after Sylvie's cleaning team came over. Fair pricing, eco-friendly products, and great customer service. The best cleaning services I've used in Nairobi.",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    },
-  ],
   areaServed: [
     ...NAIROBI_AREAS.map((area) => ({ "@type": "City", name: area })),
     { "@type": "AdministrativeArea", name: "Nairobi County" },
-    { "@type": "Country", name: "Kenya" },
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
