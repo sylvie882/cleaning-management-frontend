@@ -531,13 +531,6 @@ const Dashboard = () => {
               ></div>
             </div>
 
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-gray-600">Booking completion progress</span>
-              <span className="text-sm font-medium text-blue-600">{performance?.completionRate || 0}%</span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${performance?.completionRate || 0}%` }}></div>
-            </div>
           </div>
         </div>
 
