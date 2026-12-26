@@ -1,99 +1,68 @@
-// src/pages/Manager/Dashboard.jsx
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getBookingStats } from "../../features/booking/bookingSlice";
-import { getFinancialStats } from "../../features/payment/paymentSlice";
-import { getUserStats } from "../../features/users/userSlice";
-import OverviewStats from "../../components/Manager/OverviewStats";
-import BookingChart from "../../components/Manager/BookingChart";
-import RevenueChart from "../../components/Manager/RevenueChart";
 import ServiceDistribution from "../../components/Manager/ServiceDistribution";
-import TopCleaners from "../../components/Manager/TopCleaners";
 import RecentBookings from "../../components/Manager/RecentBookings";
 
 const ManagerDashboard = () => {
   const dispatch = useDispatch();
-  const { bookingStats, isLoading: bookingsLoading } = useSelector(
-    (state) => state.booking
-  );
-  const { financialStats, isLoading: financialLoading } = useSelector(
-    (state) => state.payment
-  );
-  const { userStats, isLoading: usersLoading } = useSelector(
-    (state) => state.users
-  );
+  const { bookingStats, isLoading, isError, message } = useSelector((state) => state.booking);
 
   useEffect(() => {
     dispatch(getBookingStats());
-    // dispatch(getFinancialStats());
-    // dispatch(getUserStats());
   }, [dispatch]);
 
-  const isLoading = bookingsLoading || financialLoading || usersLoading;
-  // console.log(
-  //   "Booking Stats:",
-  //   bookingStats,
-  //   "Financial Stats:",
-  //   financialStats,
-  //   "User Stats:",
-  //   userStats
-  // );
-
-  if (isLoading) {
-    return <div className="loading">Loading...</div>;
-  }
+  const statuses = bookingStats?.bookingsByStatus || [];
+  const countFor = (status) => statuses.find((item) => item._id === status)?.count || 0;
+  const cards = [
+    { label: "All booking requests", value: bookingStats?.totalBookings || 0 },
+    { label: "New requests", value: countFor("pending") },
+    { label: "Assigned jobs", value: countFor("assigned") },
+    { label: "Jobs in progress", value: countFor("in_progress") },
+    { label: "Completed jobs", value: countFor("completed") },
+    { label: "Cancelled requests", value: countFor("cancelled") },
+  ];
 
   return (
-    <div className="manager-dashboard">
-      <div className="dashboard-header">
-        <h1>Manager Dashboard</h1>
-        <div className="action-buttons">
-          <button
-            className="refresh-btn"
-            onClick={() => {
-              dispatch(getBookingStats());
-              dispatch(getFinancialStats());
-              dispatch(getUserStats());
-            }}
-          >
-            <i className="fas fa-sync-alt"></i> Refresh
-          </button>
-        </div>
-      </div>
-
-      <OverviewStats
-        bookingStats={bookingStats}
-        financialStats={financialStats}
-        userStats={userStats}
-      />
-
-      <div className="dashboard-grid">
-        <div className="dashboard-card bookings-chart">
-          <h2>Bookings Overview</h2>
-          <BookingChart data={bookingStats?.bookingTrends} />
-        </div>
-
-        <div className="dashboard-card revenue-chart">
-          <h2>Revenue Overview</h2>
-          <RevenueChart data={financialStats?.revenueTrends} />
-        </div>
-
-        <div className="dashboard-card service-distribution">
-          <h2>Service Distribution</h2>
-          <ServiceDistribution data={bookingStats?.bookingsByService} />
-        </div>
-
-        <div className="dashboard-card top-cleaners">
-          <h2>Top Performing Cleaners</h2>
-          <TopCleaners data={userStats?.cleanerPerformance} />
-        </div>
-
-        <div className="dashboard-card recent-bookings span-full">
-          <h2>Recent Bookings</h2>
+    <main className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Booking Operations</h1>
+            <p className="mt-1 text-sm text-gray-600">Track customer requests, scheduling and completed cleaning jobs.</p>
+          </div>
+          <button type="button" onClick={() => dispatch(getBookingStats())} className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Refresh</button>
+        </header>
+        {isLoading ? <p className="py-10 text-center text-gray-600">Loading booking data…</p> : null}
+        {isError ? <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{message || "Unable to load booking statistics."}</p> : null}
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {cards.map((card) => (
+            <article key={card.label} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+              <p className="text-sm text-gray-600">{card.label}</p>
+              <p className="mt-2 text-3xl font-semibold text-gray-900">{card.value}</p>
+            </article>
+          ))}
+        </section>
+        <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">Requested services</h2>
+            <ServiceDistribution data={bookingStats?.bookingsByService || []} />
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">Customer feedback</h2>
+            <p className="text-3xl font-semibold text-gray-900">{Number(bookingStats?.averageRating || 0).toFixed(1)} / 5</p>
+            <p className="mt-1 text-sm text-gray-600">Based on {bookingStats?.totalRatings || 0} submitted ratings.</p>
+            <h3 className="mt-6 text-sm font-semibold text-gray-800">Monthly activity</h3>
+            <p className="mt-1 text-2xl font-semibold text-gray-900">{bookingStats?.monthlyBookings || 0} requests</p>
+            <p className="text-sm text-gray-600">{bookingStats?.completedMonthly || 0} completed this month.</p>
+          </div>
+        </section>
+        <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <h2 className="mb-4 text-lg font-semibold text-gray-900">Recent bookings</h2>
           <RecentBookings />
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };
 
