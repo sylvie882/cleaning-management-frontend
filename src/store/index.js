@@ -3,7 +3,6 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/authSlice";
 import bookingReducer from "../features/booking/bookingSlice";
 import userReducer from "../features/users/userSlice";
-import paymentReducer from "../features/payment/paymentSlice";
 import serviceReducer from "../features/services/servicesSlice";
 import testimonialReducer from "../features/testimonial/testimonialSlice";
 import contactReducer from "../features/contact/contactSlice";
@@ -16,7 +15,6 @@ export const store = configureStore({
     auth: authReducer,
     booking: bookingReducer,
     users: userReducer,
-    payment: paymentReducer,
     services: serviceReducer,
     testimonials: testimonialReducer,
     contact: contactReducer,
